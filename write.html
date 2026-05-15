@@ -137,6 +137,9 @@
     </div>
 
     <script>
+        const BIN_URL = 'https://api.jsonbin.io/v3/b/6a072c3badc21f119aa4ff9d';
+        const API_KEY = '$2a$10$X6fux0q2EHD.Ld0hh.IRG.veasDR6revgu/K/5mZjPf9IvvFlbAeq';
+
         const titleInput = document.getElementById('title');
         const contentInput = document.getElementById('content');
         const categoryInput = document.getElementById('category');
@@ -155,9 +158,14 @@
         contentInput.oninput = updatePreview;
         categoryInput.onchange = updatePreview;
 
-        function publish() {
+        async function publish() {
+            const btn = document.querySelector('.btn-primary');
+            const originalText = btn.innerText;
+            btn.innerText = "Publishing...";
+            btn.disabled = true;
+
             const newPost = {
-                id: titleInput.value.toLowerCase().replace(/ /g, '-'),
+                id: titleInput.value.toLowerCase().replace(/ /g, '-').replace(/[^\w-]/g, ''),
                 category: categoryInput.value,
                 title: titleInput.value,
                 excerpt: contentInput.value.substring(0, 150) + "...",
@@ -167,21 +175,40 @@
                 gradient: "linear-gradient(135deg, #7c3aed, #000)"
             };
 
-            const jsonString = JSON.stringify(newPost, null, 4);
-            
-            // Create a modal or just an alert with the code
-            const overlay = document.createElement('div');
-            overlay.style = "position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; display:flex; align-items:center; justify-content:center; padding:2rem;";
-            overlay.innerHTML = `
-                <div style="background:var(--surface); padding:2rem; border-radius:1rem; border:1px solid var(--accent); max-width:600px; width:100%;">
-                    <h2 style="margin-bottom:1rem; font-family:'Playfair Display';">Almost there!</h2>
-                    <p style="margin-bottom:1rem; color:var(--text-dim);">Since this is a static site, you'll need to manually add this post to your <b>posts.json</b> file.</p>
-                    <pre style="background:#000; padding:1rem; border-radius:0.5rem; overflow-x:auto; font-size:0.8rem; color:var(--accent); margin-bottom:1.5rem;">${jsonString}</pre>
-                    <button class="btn-primary" onclick="this.parentElement.parentElement.remove()">Got it</button>
-                    <button class="btn-secondary" onclick="window.location.href='index.html'">Back Home</button>
-                </div>
-            `;
-            document.body.appendChild(overlay);
+            try {
+                // 1. Fetch current articles
+                const response = await fetch(`${BIN_URL}/latest`, {
+                    headers: { 'X-Master-Key': API_KEY }
+                });
+                const result = await response.json();
+                let posts = result.record;
+
+                // 2. Add the new post
+                posts.unshift(newPost); // Add to the beginning
+
+                // 3. Save back to the cloud
+                const updateResponse = await fetch(BIN_URL, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': API_KEY
+                    },
+                    body: JSON.stringify(posts)
+                });
+
+                if (updateResponse.ok) {
+                    alert("Published successfully! Redirecting home...");
+                    window.location.href = 'index.html';
+                } else {
+                    throw new Error("Failed to update database.");
+                }
+            } catch (error) {
+                console.error('Publishing error:', error);
+                alert("Error publishing: " + error.message);
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
         }
     </script>
 </body>
