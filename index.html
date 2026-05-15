@@ -263,11 +263,18 @@
     </footer>
 
     <script>
+        const BIN_URL = 'https://api.jsonbin.io/v3/b/6a072c3badc21f119aa4ff9d';
+        const API_KEY = '$2a$10$X6fux0q2EHD.Ld0hh.IRG.veasDR6revgu/K/5mZjPf9IvvFlbAeq';
+
         async function loadPosts() {
             const grid = document.getElementById('blog-grid');
             try {
-                const response = await fetch('posts.json');
-                const posts = await response.json();
+                // We add /latest to get the most recent version
+                const response = await fetch(`${BIN_URL}/latest`, {
+                    headers: { 'X-Master-Key': API_KEY }
+                });
+                const result = await response.json();
+                const posts = result.record; // JSONBin wraps data in a 'record' object
                 
                 grid.innerHTML = posts.map(post => `
                     <article class="card" onclick="window.location.href='post.html?id=${post.id}'">
@@ -289,7 +296,7 @@
                 });
             } catch (error) {
                 console.error('Error loading posts:', error);
-                grid.innerHTML = `<p style="color: var(--text-dim);">Please run this using a local server (like Live Server) to see the articles, or open in a browser that allows local file access.</p>`;
+                grid.innerHTML = `<p style="color: var(--text-dim);">Error connecting to the cloud database. Please check your credentials.</p>`;
             }
         }
 
