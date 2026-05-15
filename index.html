@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Modern Journal | Insights & Stories</title>
+    <meta name="description" content="A premium, minimalist blog sharing deep insights on technology, design, and lifestyle.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0b;
+            --surface: #161618;
+            --accent: #7c3aed;
+            --accent-glow: rgba(124, 58, 237, 0.3);
+            --text-main: #e2e8f0;
+            --text-dim: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 11, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(45deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        header {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at 50% 50%, var(--accent-glow) 0%, transparent 70%);
+        }
+
+        .hero-tag {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        header h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            line-height: 1.1;
+        }
+
+        header p {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        /* Blog Grid */
+        .container {
+            padding: 5rem 10%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-img {
+            height: 240px;
+            background: #222;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-category {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .read-more span {
+            margin-left: 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .card:hover .read-more span {
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 10%;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Floating elements for "wow" effect */
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            filter: blur(100px);
+            opacity: 0.1;
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        #blob-1 { top: 20%; left: -100px; }
+        #blob-2 { bottom: 10%; right: -100px; }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            nav { padding: 1.5rem 5%; }
+            .container { padding: 5rem 5%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="blob" id="blob-1"></div>
+    <div class="blob" id="blob-2"></div>
+
+    <nav>
+        <div class="logo">JOURNAL.</div>
+        <div class="nav-links">
+            <a href="#">Articles</a>
+            <a href="#">About</a>
+            <a href="write.html" style="color: var(--accent); font-weight: 600;">+ Write</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-tag">Welcome to the future of blogging</div>
+        <h1>Thoughts, curated for the modern mind.</h1>
+        <p>Exploring the intersection of technology, cubing, and minimalist design.</p>
+    </header>
+
+    <section class="container">
+        <div id="blog-grid" class="grid">
+            <!-- Articles will be loaded here -->
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 The Modern Journal. Built with passion.</p>
+    </footer>
+
+    <script>
+        async function loadPosts() {
+            const grid = document.getElementById('blog-grid');
+            try {
+                const response = await fetch('posts.json');
+                const posts = await response.json();
+                
+                grid.innerHTML = posts.map(post => `
+                    <article class="card" onclick="window.location.href='post.html?id=${post.id}'">
+                        <div class="card-img" style="background: ${post.gradient}"></div>
+                        <div class="card-content">
+                            <div class="card-category">${post.category}</div>
+                            <h3>${post.title}</h3>
+                            <p>${post.excerpt}</p>
+                            <a href="post.html?id=${post.id}" class="read-more">Read Article <span>&rarr;</span></a>
+                        </div>
+                    </article>
+                `).join('');
+
+                // Re-apply animations
+                document.querySelectorAll('.card').forEach(card => {
+                    card.style.opacity = "0";
+                    card.style.transform = "translateY(30px)";
+                    observer.observe(card);
+                });
+            } catch (error) {
+                console.error('Error loading posts:', error);
+                grid.innerHTML = `<p style="color: var(--text-dim);">Please run this using a local server (like Live Server) to see the articles, or open in a browser that allows local file access.</p>`;
+            }
+        }
+
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        loadPosts();
+    </script>
+</body>
+</html>

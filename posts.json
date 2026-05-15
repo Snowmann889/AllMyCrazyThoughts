@@ -1,0 +1,22 @@
+[
+    {
+        "id": "gan",
+        "category": "Opinion",
+        "title": "Why Gan Cubes Aren't the Only Kings",
+        "excerpt": "An exploration into the soul of speedcubing, comparing the 'Mercedes' of cubes to the gritty performance of Moyu and Dayan.",
+        "content": "In the realm of plastic, magnets, and spring, where speed is the master and corner-cuts king...\n\nFor a cube isn't speed just because it costs dear, nor better because it’s the brand that you hear. The Gan is too airy, a ghost in the grip, one flick of the finger, a disastrous slip.\n\nWhile others stay solid, through every T-perm, with a tactile response that is steady and firm.",
+        "date": "May 15, 2024",
+        "readTime": "5 min",
+        "gradient": "linear-gradient(135deg, #2c3e50, #000)"
+    },
+    {
+        "id": "minimalism",
+        "category": "Design",
+        "title": "The Art of Digital Minimalism",
+        "excerpt": "How to create space in a world filled with digital noise, and why less is often much more for your productivity.",
+        "content": "Digital minimalism is not about living in a cave. It's about choosing the tools that actually add value to your life...",
+        "date": "May 14, 2024",
+        "readTime": "4 min",
+        "gradient": "linear-gradient(135deg, #1a1a1a, #4a148c)"
+    }
+]

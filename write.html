@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write | The Modern Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0b;
+            --surface: #161618;
+            --accent: #7c3aed;
+            --text-main: #e2e8f0;
+            --text-dim: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 100vh;
+        }
+
+        .editor-side {
+            padding: 4rem;
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-side {
+            padding: 4rem;
+            background: #000;
+            overflow-y: auto;
+        }
+
+        input, select, textarea {
+            background: transparent;
+            border: none;
+            color: #fff;
+            width: 100%;
+            margin-bottom: 2rem;
+            outline: none;
+        }
+
+        input[type="text"] {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        select {
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        textarea {
+            flex-grow: 1;
+            font-size: 1.2rem;
+            resize: none;
+            line-height: 1.8;
+            color: var(--text-dim);
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        button {
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-dim);
+        }
+
+        /* Preview styles matching post.html */
+        .preview-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .preview-content {
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="editor-container">
+        <div class="editor-side">
+            <select id="category">
+                <option>Technology</option>
+                <option>Design</option>
+                <option>Lifestyle</option>
+                <option>Opinion</option>
+            </select>
+            <input type="text" id="title" placeholder="Your Title..." value="New Story">
+            <textarea id="content" placeholder="Tell your story..."></textarea>
+            <div class="actions">
+                <button class="btn-primary" onclick="publish()">Publish Article</button>
+                <button class="btn-secondary" onclick="window.location.href='index.html'">Discard</button>
+            </div>
+        </div>
+        <div class="preview-side">
+            <div id="p-category" style="color: var(--accent); text-transform: uppercase; font-size: 0.8rem; margin-bottom: 1rem;">TECHNOLOGY</div>
+            <div id="p-title" class="preview-title">New Story</div>
+            <div id="p-content" class="preview-content">Start writing to see preview...</div>
+        </div>
+    </div>
+
+    <script>
+        const titleInput = document.getElementById('title');
+        const contentInput = document.getElementById('content');
+        const categoryInput = document.getElementById('category');
+
+        const pTitle = document.getElementById('p-title');
+        const pContent = document.getElementById('p-content');
+        const pCategory = document.getElementById('p-category');
+
+        function updatePreview() {
+            pTitle.innerText = titleInput.value || "Untitled";
+            pContent.innerText = contentInput.value || "Start writing...";
+            pCategory.innerText = categoryInput.value;
+        }
+
+        titleInput.oninput = updatePreview;
+        contentInput.oninput = updatePreview;
+        categoryInput.onchange = updatePreview;
+
+        function publish() {
+            const newPost = {
+                id: titleInput.value.toLowerCase().replace(/ /g, '-'),
+                category: categoryInput.value,
+                title: titleInput.value,
+                excerpt: contentInput.value.substring(0, 150) + "...",
+                content: contentInput.value,
+                date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+                readTime: Math.ceil(contentInput.value.split(' ').length / 200) + " min",
+                gradient: "linear-gradient(135deg, #7c3aed, #000)"
+            };
+
+            const jsonString = JSON.stringify(newPost, null, 4);
+            
+            // Create a modal or just an alert with the code
+            const overlay = document.createElement('div');
+            overlay.style = "position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; display:flex; align-items:center; justify-content:center; padding:2rem;";
+            overlay.innerHTML = `
+                <div style="background:var(--surface); padding:2rem; border-radius:1rem; border:1px solid var(--accent); max-width:600px; width:100%;">
+                    <h2 style="margin-bottom:1rem; font-family:'Playfair Display';">Almost there!</h2>
+                    <p style="margin-bottom:1rem; color:var(--text-dim);">Since this is a static site, you'll need to manually add this post to your <b>posts.json</b> file.</p>
+                    <pre style="background:#000; padding:1rem; border-radius:0.5rem; overflow-x:auto; font-size:0.8rem; color:var(--accent); margin-bottom:1.5rem;">${jsonString}</pre>
+                    <button class="btn-primary" onclick="this.parentElement.parentElement.remove()">Got it</button>
+                    <button class="btn-secondary" onclick="window.location.href='index.html'">Back Home</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Title | The Modern Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0b;
+            --surface: #161618;
+            --accent: #7c3aed;
+            --text-main: #e2e8f0;
+            --text-dim: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+        }
+
+        nav {
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 11, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        article {
+            max-width: 800px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .category {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .meta {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .content {
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .content p { margin-bottom: 2rem; }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 4rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-btn:hover { color: var(--accent); }
+
+        footer {
+            padding: 4rem 10%;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-dim);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">JOURNAL.</a>
+        <a href="write.html" style="color: var(--accent); text-decoration: none; font-weight: 600;">+ New Post</a>
+    </nav>
+
+    <article>
+        <span class="category" id="post-category">Technology</span>
+        <h1 id="post-title">The Art of the Perfect Solve</h1>
+        <div class="meta">Published on May 15, 2024 • 5 min read</div>
+        
+        <div class="content" id="post-content">
+            <!-- Content will be injected or hardcoded -->
+            <p>Loading the wisdom of the ages...</p>
+        </div>
+
+        <a href="index.html" class="back-btn">&larr; Back to Home</a>
+    </article>
+
+    <footer>
+        <p>&copy; 2024 The Modern Journal.</p>
+    </footer>
+
+    <script>
+        async function loadPost() {
+            const params = new URLSearchParams(window.location.search);
+            const postId = params.get('id');
+            
+            try {
+                const response = await fetch('posts.json');
+                const posts = await response.json();
+                const post = posts.find(p => p.id === postId);
+
+                if (post) {
+                    document.title = `${post.title} | Journal`;
+                    document.getElementById('post-category').innerText = post.category;
+                    document.getElementById('post-title').innerText = post.title;
+                    document.getElementById('post-content').innerHTML = post.content.split('\n\n').map(p => `<p>${p}</p>`).join('');
+                } else {
+                    document.getElementById('post-title').innerText = "Article Not Found";
+                }
+            } catch (error) {
+                console.error('Error loading post:', error);
+                document.getElementById('post-content').innerHTML = "<p>Error loading content. Please ensure you are running on a local server.</p>";
+            }
+        }
+
+        loadPost();
+    </script>
+</body>
+</html>
