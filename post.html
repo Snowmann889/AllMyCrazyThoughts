@@ -127,13 +127,19 @@
     </footer>
 
     <script>
+        const BIN_URL = 'https://api.jsonbin.io/v3/b/6a072c3badc21f119aa4ff9d';
+        const API_KEY = '$2a$10$X6fux0q2EHD.Ld0hh.IRG.veasDR6revgu/K/5mZjPf9IvvFlbAeq';
+
         async function loadPost() {
             const params = new URLSearchParams(window.location.search);
             const postId = params.get('id');
             
             try {
-                const response = await fetch('posts.json');
-                const posts = await response.json();
+                const response = await fetch(`${BIN_URL}/latest`, {
+                    headers: { 'X-Master-Key': API_KEY }
+                });
+                const result = await response.json();
+                const posts = result.record;
                 const post = posts.find(p => p.id === postId);
 
                 if (post) {
@@ -146,7 +152,7 @@
                 }
             } catch (error) {
                 console.error('Error loading post:', error);
-                document.getElementById('post-content').innerHTML = "<p>Error loading content. Please ensure you are running on a local server.</p>";
+                document.getElementById('post-content').innerHTML = "<p>Error loading content. Please check your cloud connection.</p>";
             }
         }
 
